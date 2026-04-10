@@ -2,13 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-dm-sans: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
-  --font-outfit: 'Outfit', 'Helvetica Neue', Arial, sans-serif;
-}
-
-* {
+*, *::before, *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
@@ -16,53 +13,54 @@ html {
 }
 
 body {
-  font-family: var(--font-dm-sans);
-  background-color: #ffffff;
+  font-family: var(--font-dm-sans, 'DM Sans', 'Helvetica Neue', Arial, sans-serif);
+  background: #ffffff;
   color: #222222;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #f0f0f0;
-}
-::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
-}
+/* ── 스크롤바 ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #f5f5f5; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
 
-/* Animations */
+/* ── 카드 등장 애니메이션 ── */
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-
 .animate-fade-in-up {
-  animation: fadeInUp 0.4s ease-out forwards;
+  animation: fadeInUp 0.35s ease-out forwards;
 }
 
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+/* ── 펄스 애니메이션 (live 뱃지) ── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
 }
 
-.skeleton {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
+/* ── 부서 필터 가로 스크롤 숨기기 ── */
+div::-webkit-scrollbar { height: 0; }
+
+/* ── 링크 기본값 제거 ── */
+a { color: inherit; }
+
+/* ── Navbar 스프레드시트 버튼 ── */
+.sheet-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
   border-radius: 8px;
+  background: #181e25;
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--font-dm-sans);
+  box-shadow: 0px 2px 8px rgba(24,30,37,0.2);
+  transition: opacity 0.2s;
 }
+.sheet-link-btn:hover { opacity: 0.82; }
